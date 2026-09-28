@@ -20,7 +20,7 @@
 npx -y huly-mcp-selfhost
 ```
 
-The package has three executables: `huly-mcp-selfhost` and `huly-mcp` both start the server, and `huly-mcp-setup` runs the token wizard. The `huly-mcp-selfhost` alias is part of the multi-workspace version. With `huly-mcp-selfhost@1.0.0`, `npx huly-mcp-selfhost` fails with *"could not determine executable to run"*, so use `npx -y --package=huly-mcp-selfhost huly-mcp` there.
+The package has three executables: `huly-mcp-selfhost` and `huly-mcp` both start the server, and `huly-mcp-setup` runs the token wizard. The `huly-mcp-selfhost` executable exists from **2.0.0** on. With `huly-mcp-selfhost@1.0.0`, `npx huly-mcp-selfhost` fails with *"could not determine executable to run"*. That version is also the old single-workspace release, so use 2.0.0 or later.
 
 ### Clone and build
 

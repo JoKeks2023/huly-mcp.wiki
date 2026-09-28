@@ -11,7 +11,7 @@ Use the Docker image when the MCP server must be **reachable over the network** 
 | Tags | `latest` (built from `main`), `<version>` for `v*` git tags, short commit SHA |
 | Built by | [`.github/workflows/docker-publish.yml`](https://github.com/JoKeks2023/huly-mcp/blob/main/.github/workflows/docker-publish.yml) on push to `main`, `v*` tags, manual dispatch |
 
-> `latest` is built from `main`. The multi-workspace version is in the image only after [PR #1](https://github.com/JoKeks2023/huly-mcp/pull/1) is merged. Before that, the image still needs `HULY_WORKSPACE`.
+> `latest` is built from `main` and includes the multi-workspace release, so `HULY_WORKSPACE` is no longer needed. Images built before [PR #1](https://github.com/JoKeks2023/huly-mcp/pull/1) (e.g. tag `55fd94f`) still use the old single-workspace model. After pulling a new image, remove `HULY_WORKSPACE` from `.env` if you want all workspaces. If your `docker-compose.yml` still references `${HULY_WORKSPACE}`, remove that line too; otherwise Compose warns *"The HULY_WORKSPACE variable is not set"*. The warning is harmless, because an empty value means no restriction.
 
 ## How the container works
 

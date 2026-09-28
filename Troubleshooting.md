@@ -41,7 +41,8 @@ Tool errors reach the client as MCP tool errors with the prefix `Huly MCP:`. The
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `npm error could not determine executable to run` | `npx huly-mcp-selfhost` with `huly-mcp-selfhost@1.0.0`, which lacks the `huly-mcp-selfhost` bin alias | Use `npx -y --package=huly-mcp-selfhost huly-mcp`, or a version that includes the alias |
+| `npm error could not determine executable to run` | `npx huly-mcp-selfhost` resolved to `huly-mcp-selfhost@1.0.0`, which has no `huly-mcp-selfhost` executable | Use 2.0.0 or later (`npx -y huly-mcp-selfhost@latest`); on 1.0.0 only `npx -y --package=huly-mcp-selfhost huly-mcp` works |
+| Compose: `The "HULY_WORKSPACE" variable is not set. Defaulting to a blank string.` | `docker-compose.yml` still references `${HULY_WORKSPACE}` after you removed it from `.env` | Harmless (blank = no restriction). Remove the reference from the compose file to silence it |
 | First tool call in a workspace takes several seconds | The workspace model is loaded when its connection opens | Expected; later calls reuse the connection |
 | stderr shows `no document found, failed to apply model transaction, skipping …` | Huly SDK diagnostics while loading the model | Harmless |
 | `❌ dist/ not found. Run npm run build first.` | A helper script ran before building | `npm run build` |

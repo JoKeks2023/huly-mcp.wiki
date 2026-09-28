@@ -4,8 +4,12 @@
 
 The [README](https://github.com/JoKeks2023/huly-mcp#readme) is the quick-start. This wiki is the detailed technical reference.
 
-> **Status of this documentation**
-> These pages describe the **multi-workspace** version from branch `feat/multi-workspace` ([PR #1](https://github.com/JoKeks2023/huly-mcp/pull/1)). Until that PR is merged and released, `main`, the published npm package `huly-mcp-selfhost@1.0.0` and the Docker image `jokeks2023/huly-mcp:latest` still use the older single-workspace model, which requires `HULY_WORKSPACE`.
+> **Versions**
+> These pages describe the **multi-workspace** release. It is included in:
+> - `main` and the Docker image `jokeks2023/huly-mcp:latest` (since [PR #1](https://github.com/JoKeks2023/huly-mcp/pull/1))
+> - npm `huly-mcp-selfhost` **2.0.0 and later**
+>
+> `huly-mcp-selfhost@1.0.0` is the older single-workspace release: it requires `HULY_WORKSPACE` and has no `huly-mcp-selfhost` executable. 2.0.0 is a major version because tools that change data now require `workspace`.
 
 ## Pages
 
